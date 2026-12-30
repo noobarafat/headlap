@@ -47,6 +47,7 @@ function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu('Headlap')
     .addItem('Open the dashboard', 'openDashboard')
+    .addItem("Approve today's messages", 'approveToday')
     .addItem('Check for answers now', 'sweepNow')
     .addSeparator()
     .addItem('Set up, or repair', 'setUp')
@@ -65,14 +66,37 @@ function doGet() {
 
 function dashboard_() {
   return HtmlService.createHtmlOutputFromFile('Dashboard')
+    .append('<script>window.headlapAccount = ' + JSON.stringify(me_()) + '</script>')
     .setTitle('Headlap')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
+}
+
+/**
+ * Approving from the menu, for a browser with more than one Google account. Google lets only the first account use
+ * windows like the dashboard, but the menu always runs as the account the Sheet is open in.
+ */
+function approveToday() {
+  const ui = SpreadsheetApp.getUi(),
+    s = update_((x, c) => planOnce_(x, c)).state,
+    ready = s.messages.filter((m) => m.state === 'waiting' && m.via === 'email')
+  if (!ready.length) return void ui.alert('No message is waiting for you. New ones are written in the morning.')
+  const answer = ui.alert(
+    ready.length === 1 ? 'Send this message?' : 'Send these ' + ready.length + ' messages?',
+    ready.map((m) => 'To ' + Engine.find(s, m.quote).name + '\n' + m.body).join('\n\n- - -\n\n') +
+      '\n\n- - -\n\nTo change the wording, choose No and edit the Text column in the Messages tab. To leave someone out, choose No and pick Stop following up next to their name in the Quotes tab.',
+    ui.ButtonSet.YES_NO,
+  )
+  if (answer !== ui.Button.YES) return
+  // Only the ones that were on the screen. Something may have been added while the question was open.
+  update_((x) => ready.reduce((y, m) => Engine.act(y, { do: 'approve', id: m.id }), x))
+  SpreadsheetApp.getActive().toast('They go out within fifteen minutes.', 'Headlap')
 }
 
 // ---------------------------------------------------------------- setting up
 
 function setUp() {
-  const book = SpreadsheetApp.getActive()
+  const book = SpreadsheetApp.getActive(),
+    first = !book.getSheetByName(TABS.quotes)
   sheet_(book, TABS.quotes, QUOTE_COLUMNS, [70, 160, 210, 120, 170, 190, 90, 105, 190, 150, 105, 320, 200, 220, 60])
   sheet_(book, TABS.messages, MESSAGE_COLUMNS, [60, 70, 160, 90, 95, 90, 95, 240, 420, 60])
   sheet_(book, TABS.history, HISTORY_COLUMNS, [95, 160, 520, 70, 80])
@@ -101,6 +125,12 @@ function setUp() {
     tint('Wrote back', '#f6d3bd'),
     tint('Signed', '#cfe8e0'),
   ])
+
+  // The blank tab every new Sheet starts with.
+  if (first)
+    book.getSheets().forEach((s) => {
+      if (Object.values(TABS).indexOf(s.getName()) < 0 && !s.getLastRow()) book.deleteSheet(s)
+    })
 
   const c = config_()
   if (!c.testTo) save_({ testTo: me_() })
@@ -882,7 +912,9 @@ function mailMe_(subject, lines, list, link) {
       : '') +
     '<p style="margin:20px 0"><a href="' +
     esc_(link) +
-    '" style="display:inline-block;padding:13px 22px;background:#b4501d;color:#ffffff;font-weight:bold;text-decoration:none">Open Headlap</a></p></div>'
+    '" style="display:inline-block;padding:13px 22px;background:#b4501d;color:#ffffff;font-weight:bold;text-decoration:none">Open Headlap</a></p><p style="margin:0;font-size:13px"><a href="' +
+    esc_(SpreadsheetApp.getActive().getUrl()) +
+    '" style="color:#6b5f73">Or open the Google Sheet</a></p></div>'
   MailApp.sendEmail({
     to: me_(),
     subject: subject,

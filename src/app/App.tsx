@@ -8,7 +8,7 @@ import { Panel, Quotes } from './Quotes.tsx'
 import { Results } from './Results.tsx'
 import { RulesPage } from './RulesPage.tsx'
 import { Today, headline } from './Today.tsx'
-import { useStore, type Store } from './store.ts'
+import { manyAccounts, useStore, type Store } from './store.ts'
 
 const PAGES = [
   ['today', 'Today'],
@@ -62,7 +62,9 @@ export function App() {
     return (
       <div className="boot">
         <Mark size={44} />
-        {store.failed ? (
+        {manyAccounts(store.failed) ? (
+          <ManyAccounts />
+        ) : store.failed ? (
           <>
             <p>Headlap could not open your Google Sheet. {store.failed}</p>
             <button className="btn" onClick={store.load}>
@@ -205,5 +207,24 @@ function DemoBar({ store }: { store: Store }) {
         </button>
       </div>
     </aside>
+  )
+}
+
+/** Google opens this window for the first account in the browser, whichever account the Sheet belongs to. */
+function ManyAccounts() {
+  const mine = window.headlapAccount
+  return (
+    <div className="many">
+      <h1>This browser has more than one Google account</h1>
+      <p>Google opens this window with the first one, and your Sheet belongs to {mine ? <b>{mine}</b> : 'another'}.</p>
+      <ol>
+        <li>Open a private window. That is Ctrl+Shift+N, or Command+Shift+N on a Mac.</li>
+        <li>Sign in there with {mine ? 'only that account' : 'only the account that owns the Sheet'}.</li>
+        <li>Open this Sheet and choose Headlap, then Open the dashboard.</li>
+      </ol>
+      <p>
+        Or close this and choose <b>Headlap, then Approve today's messages</b>. That works right here.
+      </p>
+    </div>
   )
 }

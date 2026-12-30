@@ -56,6 +56,31 @@ test('setting up twice makes one of everything', () => {
   assert.match(o.g.alerts[0], /every message goes to dale@twoladders\.example/)
 })
 
+test('setting up takes away the blank tab, but never one the owner is using', () => {
+  const o = google()
+  o.run('setUp')
+  assert.equal(o.tab('Sheet1'), undefined)
+  const p = google()
+  p.tab('Sheet1').put(1, 1, 'my own notes')
+  p.run('setUp')
+  assert.equal(p.tab('Sheet1').data[0][0], 'my own notes')
+})
+
+test('messages can be approved from the menu, after reading them', () => {
+  const o = office({ rows: [row(), row({ Customer: 'Luis Ortega', Email: 'luis@example.com' })] })
+  o.at(MON, '10:00')
+  o.run('approveToday')
+  assert.match(o.g.alerts.at(-1)!, /Send these 2 messages\?.*To Dana Whitlock\nHi Dana,[^]*To Luis Ortega\nHi Luis,/)
+  o.run('sweep')
+  assert.equal(o.g.outbox.length, 0)
+  o.g.press = 'YES'
+  o.run('approveToday')
+  o.run('sweep')
+  assert.deepEqual(o.g.outbox.map((m) => m.to).sort(), [DANA, 'luis@example.com'])
+  o.run('approveToday')
+  assert.match(o.g.alerts.at(-1)!, /No message is waiting/)
+})
+
 test('a row typed into the Sheet becomes a quote with a message waiting', () => {
   const o = office(),
     v = o.tab('Quotes').view()[0],

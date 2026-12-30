@@ -2,6 +2,8 @@
 
 It takes about ten minutes. Do it in the Google account the quotes are sent from.
 
+**Use a browser window where only that account is signed in.** A private window will do. With several accounts signed in, Google opens script windows with the first one, and then the script editor and the dashboard may refuse to open.
+
 ## 1. Put the code in a Sheet
 
 1. Make a new Google Sheet and call it Headlap.
@@ -33,7 +35,7 @@ Until you switch it on, every message goes to you and never to a customer. An or
 2. Approve a few. They arrive within fifteen minutes, on working days between the hours you set.
 3. Answer from that second address: "yes", "too expensive", "try me in March", "stop". Watch what each one does.
 
-Do this for two days. The tests in this repository run the code against a stand-in for Gmail, and this is the check against the real one.
+Do this for two days. The tests in this repository run against a stand-in for Gmail. In a real Gmail account it has had one short run so far: setting up, sending, a second message in the same thread, the check every fifteen minutes, and answers of yes, later and stop.
 
 ## 4. Switch it on
 
@@ -42,6 +44,10 @@ Do this for two days. The tests in this repository run the code against a stand-
 ## On a phone
 
 In Apps Script choose **Deploy > New deployment > Web app**, run it as **you** and give access to **only myself**. Open the address on the phone and add it to the home screen. The morning email links to it.
+
+## When the dashboard will not open
+
+That is nearly always the browser being signed in to more than one Google account. Open the Sheet in a private window with only the right account. Or stay where you are and choose **Headlap > Approve today's messages**, which shows every message and works with any number of accounts. The wording can be changed in the **Text** column of the Messages tab.
 
 ## Good to know
 

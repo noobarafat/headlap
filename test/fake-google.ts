@@ -26,6 +26,8 @@ export function google({ replyAll = 'both' }: { replyAll?: 'both' | 'right' | 's
     lockBusy: false,
     ai: null as null | ((prompt: string) => unknown),
     alerts: [] as string[],
+    /** What the owner presses when a question comes up. */
+    press: 'NO',
     formulas: [] as string[],
   }
 
@@ -132,8 +134,13 @@ export function google({ replyAll = 'both' }: { replyAll?: 'both' | 'right' | 's
       this.put(row, this.data[0].indexOf(title) + 1, x)
     }
   }
-  const sheets: Sheet[] = []
+  // Like Google, which gives every new spreadsheet one blank tab.
+  const sheets: Sheet[] = [new Sheet('Sheet1')]
   const book = {
+    getSheets: () => [...sheets],
+    deleteSheet: (s: Sheet) => {
+      sheets.splice(sheets.indexOf(s), 1)
+    },
     getSheetByName: (n: string) => sheets.find((s) => s.name === n) || null,
     insertSheet: (n: string) => {
       const s = new Sheet(n)
@@ -154,8 +161,12 @@ export function google({ replyAll = 'both' }: { replyAll?: 'both' | 'right' | 's
     newConditionalFormatRule: () => rule,
     getUi: () => ({
       createMenu: () => menu,
-      alert: (...a: string[]) => g.alerts.push(a.join(' ')),
-      ButtonSet: { OK: 1 },
+      alert: (...a: string[]) => {
+        g.alerts.push(a.join(' '))
+        return g.press
+      },
+      ButtonSet: { OK: 1, YES_NO: 2 },
+      Button: { YES: 'YES', NO: 'NO' },
       showModalDialog() {},
     }),
   }

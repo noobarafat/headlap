@@ -48,7 +48,7 @@ A few decisions worth knowing about:
 ```
 npm install
 npm run dev      the site and the demo dashboard
-npm test         73 tests
+npm test         75 tests
 npm run build    builds the site into dist and refreshes the files in google/
 npm run google   the installed system on your own computer, with a stand-in for Gmail
 ```

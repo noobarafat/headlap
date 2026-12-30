@@ -29,6 +29,8 @@ interface Runner {
 declare global {
   interface Window {
     google?: { script?: { run?: Runner } }
+    /** Whose Sheet this is. Written into the page by Code.js. */
+    headlapAccount?: string
   }
 }
 const runner = () => (typeof window === 'object' ? window.google?.script?.run : undefined)
@@ -45,6 +47,9 @@ const call = (body: object) =>
       .withFailureHandler(no)
       .api(JSON.stringify(body))
   })
+
+/** What Google says when the browser is signed in to several accounts and this Sheet is not the first one's. */
+export const manyAccounts = (text: string) => /PERMISSION_DENIED|reading from storage/i.test(text)
 
 const KEY = 'headlap-demo-2'
 const DEMO: Info = { live: false, test: false, testTo: '', from: '', sheet: '', ai: false, pickUp: true, left: 100 }
