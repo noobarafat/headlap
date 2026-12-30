@@ -1,0 +1,9 @@
+import{n,o,p,s}from"./bits-CVkHNddk.js";s(document.getElementById(`root`)).render(o(function(){let[s,i]=p(``),[a,t]=p(``),[r,c]=p(``),l=new URL(`./`,location.href).href,u=new URLSearchParams;s.trim()&&u.set(`for`,s.trim()),a.trim()&&u.set(`owner`,a.trim());let d=l+(u.size?`?${u}`:``),f=`Hi ${a.trim()||`there`},
+
+How many of your roofing quotes from the last few months never got a yes or a no?
+
+I built something that follows up on them from your own email, and you approve each message before it goes. I set up a copy with ${s.trim()||`your company`}'s name on it so you can see what it would write:
+
+${d}
+
+It takes about a minute to look at. If it is not for you, just say so and I will not write again.`,e=(n,o)=>navigator.clipboard?.writeText(o).then(()=>{c(n),setTimeout(()=>c(``),1800)},()=>{});return o(`main`,{children:[o(`p`,{className:`brand`,children:[o(n,{}),o(`span`,{className:`wide`,children:`Headlap`})]}),o(`h1`,{children:`Make a link for one company`}),o(`div`,{className:`fields`,children:[o(`label`,{htmlFor:`c`,children:[`Company`,o(`input`,{id:`c`,value:s,maxLength:48,placeholder:`Smith Roofing`,onChange:n=>i(n.target.value)})]}),o(`label`,{htmlFor:`o`,children:[`Owner's first name`,o(`input`,{id:`o`,value:a,maxLength:30,placeholder:`Mark`,onChange:n=>t(n.target.value)})]})]}),o(`h2`,{children:`The link`}),o(`p`,{className:`url`,children:d}),o(`div`,{className:`acts`,children:[o(`button`,{className:`btn go`,onClick:()=>e(`link`,d),children:r===`link`?`Copied`:`Copy the link`}),o(`a`,{className:`btn plain`,href:d,target:`_blank`,rel:`noreferrer`,children:`Open it`})]}),o(`h2`,{children:`A first message to go with it`}),o(`pre`,{children:f}),o(`button`,{className:`btn`,onClick:()=>e(`note`,f),children:r===`note`?`Copied`:`Copy the message`}),o(`p`,{className:`law`,children:`Sending it by email to a company in the US? Put your own postal address under it. The law asks for one.`})]})},{}));
