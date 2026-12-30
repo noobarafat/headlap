@@ -1,0 +1,29 @@
+{
+  "name": "headlap",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Follows up on every roofing quote until the homeowner says yes, no or not yet.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/pack-google.mjs",
+    "test": "node --test test/*.test.ts",
+    "check": "tsc --noEmit -p .",
+    "google": "node scripts/preview-google.mjs",
+    "deploy": "npm run build && node scripts/deploy.mjs"
+  },
+  "dependencies": {
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

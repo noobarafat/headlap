@@ -1,0 +1,273 @@
+/* Each slate is a quote. Width is money, faintness is silence. */
+.roof {
+  --h: 92px;
+  --lap: 10px;
+  --min: 40px;
+  overflow-x: clip;
+  position: relative;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.course {
+  display: flex;
+  gap: 3px;
+  position: relative;
+  margin-top: calc(var(--lap) * -1);
+}
+.slate {
+  position: relative;
+  flex: var(--v) 1 0;
+  min-width: var(--min);
+  height: calc(var(--h) + var(--lap));
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  container-type: inline-size;
+  color: #fff;
+  transition: transform 0.55s cubic-bezier(0.34, 1.45, 0.55, 1);
+  transform: var(--slip, none);
+  --c: var(--s0);
+  --grain: 1;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--cut);
+  background-color: var(--c);
+  transition: background-color 0.7s ease;
+}
+.face::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('./slate.webp') var(--at);
+  opacity: var(--grain);
+  transition: opacity 0.7s;
+}
+.face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgb(22 9 30 / 0.58), rgb(22 9 30 / 0.14) 11px, transparent 20px),
+    linear-gradient(0deg, rgb(255 255 255 / 0.3), transparent 2px);
+}
+.slate[data-look='1'] {
+  --c: var(--s1);
+  --grain: 0.9;
+}
+.slate[data-look='2'] {
+  --c: var(--s2);
+  --grain: 0.72;
+}
+.slate[data-look='3'] {
+  --c: var(--s3);
+  --grain: 0.42;
+  color: var(--ink);
+}
+.slate[data-look='4'] {
+  --c: var(--s4);
+  --grain: 0.32;
+  color: var(--ink);
+}
+.slate[data-look='5'] {
+  --c: var(--s5);
+  --grain: 0.25;
+  color: var(--ink);
+}
+.slate[data-look='done'] {
+  --c: #2b1f33;
+  --grain: 0.8;
+  color: #cfc3d6;
+}
+.slate[data-look='won'] {
+  --c: var(--patina);
+  --grain: 0.8;
+}
+.slate[data-look='needs'] {
+  --c: #cf6a33;
+  --grain: 0.1;
+  color: var(--ink);
+}
+.slate[data-look='needs'] .face::after {
+  background:
+    linear-gradient(rgb(60 20 0 / 0.5), rgb(60 20 0 / 0.1) 11px, transparent 20px),
+    linear-gradient(
+      98deg,
+      rgb(255 226 200 / 0.1),
+      rgb(255 226 200 / 0.62) 24%,
+      rgb(255 226 200 / 0.1) 52%,
+      rgb(255 226 200 / 0.42) 78%,
+      transparent
+    );
+}
+.slate:hover .face,
+.slate[aria-pressed='true'] .face {
+  background-color: color-mix(in srgb, var(--c) 86%, #fff);
+}
+.slate[data-look='3']:hover .face,
+.slate[data-look='4']:hover .face,
+.slate[data-look='5']:hover .face {
+  background-color: color-mix(in srgb, var(--c) 90%, var(--ink));
+}
+.slate[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 -1px;
+  z-index: 2;
+  box-shadow: inset 0 0 0 4px #ffb84d;
+  pointer-events: none;
+}
+.slate:focus-visible {
+  z-index: 40;
+  outline-offset: -4px;
+  outline-color: #ffb84d;
+}
+.slate .in {
+  position: absolute;
+  left: 11px;
+  right: 5px;
+  bottom: 9px;
+  z-index: 1;
+  display: grid;
+  line-height: 1.14;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.slate .in b {
+  font: 400 19px/1.1 var(--wide);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.slate .in span {
+  font-weight: 600;
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.roof.small {
+  --h: 40px;
+  --lap: 6px;
+  --min: 14px;
+}
+.roof.small .in b {
+  font-size: 13px;
+}
+.roof.small .in {
+  bottom: 6px;
+  left: 7px;
+}
+.roof.small .in span {
+  display: none;
+}
+
+.ridge {
+  position: relative;
+  z-index: 60;
+  height: 18px;
+  background: linear-gradient(#f3b088, #cf6a33 38%, #a24a1c 74%, #7c3410);
+  box-shadow: 0 5px 7px -2px rgb(43 14 0 / 0.42);
+}
+.roof.small .ridge,
+.ridge.small {
+  height: 9px;
+}
+
+.tip {
+  position: absolute;
+  z-index: 80;
+  width: 264px;
+  padding: 13px 15px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 3px;
+  box-shadow:
+    0 12px 34px -8px rgb(43 31 51 / 0.5),
+    0 0 0 1px rgb(43 31 51 / 0.1);
+  font-size: 15px;
+  line-height: 1.36;
+  pointer-events: none;
+}
+.tip b {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 16.5px;
+  font-weight: 700;
+}
+.tip p + p {
+  margin-top: 5px;
+}
+.tip .say {
+  font-weight: 600;
+}
+
+@media (max-width: 1100px) {
+  .roof {
+    --h: 80px;
+  }
+}
+@media (max-width: 640px) {
+  .roof {
+    --h: 54px;
+    --lap: 8px;
+    --min: 34px;
+  }
+  .slate .in {
+    left: 8px;
+    bottom: 7px;
+  }
+  .slate .in b {
+    font-size: 15px;
+  }
+  .slate .in span {
+    font-size: 13px;
+  }
+  .roof.small {
+    --h: 26px;
+    --min: 8px;
+  }
+  .roof.small .in {
+    display: none;
+  }
+}
+/* Last, so they win over the sizes above: a number that does not fit is left out rather than cut off. */
+@container (max-width: 92px) {
+  .slate .in span {
+    display: none;
+  }
+  .slate .in {
+    left: 8px;
+  }
+  .slate .in b {
+    font-size: 16px;
+  }
+}
+@container (max-width: 74px) {
+  .slate .in {
+    left: 6px;
+  }
+  .slate .in b {
+    font-size: 13px;
+  }
+}
+@container (max-width: 60px) {
+  .slate .in {
+    left: 5px;
+  }
+  .slate .in b {
+    font-size: 11px;
+  }
+}
+@container (max-width: 50px) {
+  .slate .in {
+    display: none;
+  }
+}
+@container (max-width: 66px) {
+  .roof.small .slate .in {
+    display: none;
+  }
+}
