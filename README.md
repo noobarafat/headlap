@@ -40,7 +40,8 @@ A few decisions worth knowing about:
 - **The rules come before AI.** Messages are templates and replies are read by rules, so it works with no AI at all. With a Gemini key, AI may reword a message or read a reply the rules could not. What it writes has to pass the same checks: no prices, discounts or promises that are not on the quote.
 - **Unsure is an answer.** When a reply is not clear, nothing happens until a person reads it.
 - **A bare "no" depends on the question.** After "Did you ever get it done?" it means the job is still open.
-- **The address is checked twice.** A reply to your own mail can end up addressed to you, so every message is drafted first and only sent if it goes to that customer and nobody else.
+- **It will not go live without a postal address.** US law asks for one, and for a way to opt out, in email that promotes a business. Both go under every message.
+- **The recipient is checked twice.** A reply to your own mail can end up addressed to you, so every message is drafted first and only sent if it goes to that customer and nobody else.
 
 ## Running it
 

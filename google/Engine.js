@@ -172,6 +172,11 @@ var Engine = (function(exports) {
 	var steps = (track, rules) => track === "new" ? Math.min(rules.gaps.length, BODY.new.length) : track === "wake" ? Math.min(rules.wake.length, BODY.wake.length) : BODY.back.length;
 	var signature = (rules) => [rules.owner, [rules.company, rules.phone].filter(Boolean).join(", ")].filter(Boolean).join("\n");
 	var STOP_LINE = "Rather not hear from me about this? Reply \"stop\" and I won't write again.";
+	/**
+	* Goes under every message: where the business is, and a way out. US law (CAN-SPAM) asks for both, so the installed
+	* system will not write to customers until it has an address.
+	*/
+	var smallPrint = (rules) => [rules.address && [rules.company, rules.address].filter(Boolean).join(", "), STOP_LINE].filter(Boolean).join("\n");
 	/** With fewer messages than templates, the last one sent is always the one that closes the quote. */
 	function template(track, step, of) {
 		const set = BODY[track];
@@ -799,6 +804,7 @@ var Engine = (function(exports) {
 		company: "",
 		owner: "",
 		phone: "",
+		address: "",
 		gaps: [
 			2,
 			3,
@@ -1221,6 +1227,7 @@ var Engine = (function(exports) {
 			company: String(r.company || "").slice(0, 60),
 			owner: String(r.owner || "").slice(0, 40),
 			phone: String(r.phone || "").slice(0, 30),
+			address: String(r.address || "").replace(/\s+/g, " ").trim().slice(0, 140),
 			gaps: list(r.gaps, 1, RULES.gaps),
 			wake: list(r.wake, 0, RULES.wake).slice(0, 3),
 			wakeAfter: n(r.wakeAfter, 7, 365, RULES.wakeAfter),
@@ -1681,6 +1688,7 @@ var Engine = (function(exports) {
 	exports.setDay = setDay;
 	exports.short = short;
 	exports.signature = signature;
+	exports.smallPrint = smallPrint;
 	exports.soon = soon;
 	exports.sort = sort;
 	exports.spoken = spoken;

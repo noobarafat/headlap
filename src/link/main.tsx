@@ -62,6 +62,9 @@ function Link() {
       <button className="btn" onClick={() => copy('note', note)}>
         {done === 'note' ? 'Copied' : 'Copy the message'}
       </button>
+      <p className="law">
+        Sending it by email to a company in the US? Put your own postal address under it. The law asks for one.
+      </p>
     </main>
   )
 }

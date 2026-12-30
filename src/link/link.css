@@ -57,3 +57,7 @@ pre {
 pre {
   margin-bottom: 12px;
 }
+.law {
+  margin-top: 14px;
+  max-width: 60ch;
+}

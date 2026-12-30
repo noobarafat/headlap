@@ -144,7 +144,8 @@ function Letters({
         ))}
       </ol>
       <p className="after">
-        The moment they answer, the rest never go out. Under every message, in small print: “{STOP_LINE}”
+        The moment they answer, the rest never go out. Under every message, in small print: your postal address, because
+        US law asks for it, and “{STOP_LINE}”
       </p>
     </section>
   )

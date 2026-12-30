@@ -99,6 +99,8 @@ export interface Rules {
   company: string
   owner: string
   phone: string
+  /** Where the business is. Goes in small print under every message. */
+  address: string
   /** Days before each message. The first counts from the quote, the rest from the message before. */
   gaps: number[]
   /** The same for old quotes. The first counts from the day they were added. */

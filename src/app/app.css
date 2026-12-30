@@ -889,7 +889,8 @@ details p {
   font-weight: 500;
   font-size: 17px;
 }
-.edit .wide2 {
+.edit .wide2,
+.fields .wide2 {
   grid-column: 1 / -1;
 }
 .edit .btn {
@@ -1011,6 +1012,12 @@ details p {
   display: grid;
   grid-template-columns: 1fr 1.5fr 1.2fr;
   gap: 12px;
+}
+.fields + .hint {
+  margin-top: 9px;
+}
+.first-add {
+  font-weight: 650;
 }
 .field {
   display: block;
@@ -1170,7 +1177,8 @@ details p {
 .letter p + p {
   margin-top: 12px;
 }
-.letter .sig {
+.letter .sig,
+.letter .small {
   white-space: pre-line;
 }
 .golive {

@@ -22,7 +22,7 @@ It takes about ten minutes. Do it in the Google account the quotes are sent from
 
 1. Choose **Headlap > Set up**. Google asks for permission to use this Sheet and Gmail. Because the script is your own and not in a store, Google says it has not verified it. Choose **Advanced** and continue.
 2. Choose **Headlap > Open the dashboard**.
-3. In **Rules**, put in your name, company and phone.
+3. In **Rules**, put in your name, company, phone and postal address. The address goes in small print under every message.
 4. In **Add quotes**, paste the quotes nobody has answered.
 
 ## 3. Try it on yourself
@@ -47,7 +47,8 @@ In Apps Script choose **Deploy > New deployment > Web app**, run it as **you** a
 
 - **Limits.** Google lets a normal Gmail account write to 100 people a day and a Workspace account to 1,500. Headlap stops ten short.
 - **The Sheet is the record.** Edit names, amounts and addresses there and Headlap follows. Mark a quote Signed or Stop with the **Change to** column. Move columns if you like, but keep their titles.
-- **Do not contact.** Anyone who says stop lands on that tab. You can add addresses yourself.
+- **Do not contact.** Anyone who says stop lands on that tab. You can add email addresses yourself.
+- **Postal address.** US law asks for one, and for a way to opt out, in email that promotes a business. The [FTC guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) covers both. Headlap puts them under every message and will not go live without the address.
 - **Turning it off.** **Headlap > Turn everything off** stops all sending. Nothing is deleted.
 
 ## AI, if you want it

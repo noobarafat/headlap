@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { dated, todo } from '../engine/index.ts'
+import { YOUR_ADDRESS } from '../demo/sample.ts'
 import { Icon, Mark, keepGuest, useGuest } from '../ui/bits.tsx'
 import { Roof } from '../ui/Roof.tsx'
 import { Add } from './Add.tsx'
@@ -25,7 +26,7 @@ export function App() {
   const guest = useMemo(
     () =>
       g.company
-        ? { company: g.company, owner: g.owner || 'Your name', phone: g.phone }
+        ? { company: g.company, owner: g.owner || 'Your name', phone: g.phone, address: YOUR_ADDRESS }
         : g.owner
           ? { owner: g.owner }
           : {},

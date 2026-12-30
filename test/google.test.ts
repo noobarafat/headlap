@@ -25,7 +25,15 @@ function office({
   o.at(MON)
   o.run('setUp')
   rows.forEach((r) => o.tab('Quotes').type(r as any))
-  o.api({ do: 'rules', rules: { owner: 'Dale', company: 'Two Ladders Roofing', phone: '(614) 555-0142' } })
+  o.api({
+    do: 'rules',
+    rules: {
+      owner: 'Dale',
+      company: 'Two Ladders Roofing',
+      phone: '(614) 555-0142',
+      address: '18 Sample Street, Columbus',
+    },
+  })
   if (live) o.api({ do: 'golive', on: true })
   o.api({ do: 'load' })
   return o
@@ -66,7 +74,11 @@ test('nothing goes out until it is approved, and then only to that customer', ()
   const m = o.g.outbox[0]
   assert.deepEqual([o.g.outbox.length, m.to, m.cc, m.subject], [1, DANA, '', 'Your quote for the new roof'])
   assert.match(m.body, /reached you on Thursday/)
-  assert.match(m.body, /Reply "stop" and I won't write again/)
+  assert.match(
+    m.body,
+    /Two Ladders Roofing, 18 Sample Street, Columbus\nRather not hear .*Reply "stop" and I won't write again/,
+  )
+  assert.match(m.html, /18 Sample Street, Columbus<br>Rather not hear/)
   assert.equal(m.name, 'Dale, Two Ladders Roofing')
   assert.equal(o.tab('Quotes').view()[0]['Where it stands'], 'Message 2 goes on Thursday')
   o.run('sweep')
@@ -470,4 +482,9 @@ test('errors come back as something a person can read', () => {
   const p = google()
   p.run('setUp')
   assert.throws(() => p.api({ do: 'golive', on: true }), /Put your name in Rules first/)
+  p.api({ do: 'rules', rules: { owner: 'Dale' } })
+  assert.throws(() => p.api({ do: 'golive', on: true }), /Put your postal address in Rules first/)
+  p.api({ do: 'rules', rules: { address: '  18 Sample Street,\n Columbus ' } })
+  const s = p.api({ do: 'golive', on: true })
+  assert.deepEqual([s.info.test, s.state.rules.address], [false, '18 Sample Street, Columbus'])
 })

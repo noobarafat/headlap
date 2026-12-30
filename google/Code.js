@@ -555,7 +555,10 @@ function answer_(r) {
 
 /** Turning it on clears what happened while testing, so customers start from a clean slate. */
 function goLive_(on) {
-  if (on && !config_().rules.owner) throw new Error('Put your name in Rules first, so people know who is writing.')
+  const mine = config_().rules
+  if (on && !mine.owner) throw new Error('Put your name in Rules first, so people know who is writing.')
+  if (on && !mine.address)
+    throw new Error('Put your postal address in Rules first. US law asks for one in email like this.')
   const r = update_((s) => {
     if (!on) return null
     const tried = {}
@@ -700,10 +703,10 @@ function sendApproved_(state, c) {
 function deliver_(q, m, rules, c) {
   const to = c.test ? c.testTo : q.email
   if (!to) throw new Error('There is no address to send to.')
-  const text = m.body + '\n\n' + Engine.STOP_LINE,
+  const text = m.body + '\n\n' + Engine.smallPrint(rules),
     subject = (c.test ? '[Test] ' : '') + m.subject
   const options = {
-    htmlBody: html_(m.body),
+    htmlBody: html_(m.body, Engine.smallPrint(rules)),
     name: [rules.owner, rules.company].filter(Boolean).join(', ') || undefined,
   }
   const right = (d) => {
@@ -731,7 +734,7 @@ function deliver_(q, m, rules, c) {
 }
 
 const esc_ = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-function html_(body) {
+function html_(body, small) {
   return (
     '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#222">' +
     body
@@ -739,7 +742,7 @@ function html_(body) {
       .map((p) => '<p style="margin:0 0 14px">' + esc_(p).replace(/\n/g, '<br>') + '</p>')
       .join('') +
     '<p style="margin:20px 0 0;font-size:12px;color:#777">' +
-    esc_(Engine.STOP_LINE) +
+    esc_(small).replace(/\n/g, '<br>') +
     '</p></div>'
   )
 }

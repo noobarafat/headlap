@@ -11,6 +11,7 @@ import {
   money,
   nextSay,
   sendDay,
+  smallPrint,
   soon,
   theJob,
   todo,
@@ -120,7 +121,7 @@ export function Today({
                   <h2>{title}</h2>
                   {items === emails && emails.length > 1 && (
                     <span>
-                      {own && <CopyAll items={emails} />}
+                      {own && <CopyAll items={emails} small={smallPrint(state.rules)} />}
                       <button
                         className="link"
                         onClick={() => {
@@ -178,12 +179,14 @@ export function Today({
 }
 
 /** For someone who pasted their own quotes and wants to take the messages with them. */
-function CopyAll({ items }: { items: Todo[] }) {
+function CopyAll({ items, small }: { items: Todo[]; small: string }) {
   const [done, setDone] = useState(false)
   const text = () =>
     items
       .flatMap((t) =>
-        t.type === 'message' ? [`To: ${t.quote.email}\nSubject: ${t.message.subject}\n\n${t.message.body}`] : [],
+        t.type === 'message'
+          ? [`To: ${t.quote.email}\nSubject: ${t.message.subject}\n\n${t.message.body}\n\n${small}`]
+          : [],
       )
       .join('\n\n----------\n\n')
   return (
@@ -311,8 +314,12 @@ function Write({
           spellCheck
         />
         <p className="small">
-          {state.rules.company ? '' : 'Add your company name in Rules so people know who is writing. '}In small print
-          below: reply “stop” and nothing more is sent.
+          {!state.rules.company
+            ? 'Add your company name in Rules so people know who is writing. '
+            : !state.rules.address
+              ? 'Add your postal address in Rules, because US law asks for one in email like this. '
+              : ''}
+          In small print below: {state.rules.address ? 'your postal address and ' : ''}how to say stop.
         </p>
         <div className="send">
           <div className="acts main">
@@ -350,7 +357,7 @@ function Write({
                 type="button"
                 className="link"
                 onClick={() =>
-                  navigator.clipboard?.writeText(`${subject}\n\n${body}`).then(
+                  navigator.clipboard?.writeText(`${subject}\n\n${body}\n\n${smallPrint(state.rules)}`).then(
                     () => {
                       setCopied(true)
                       setTimeout(() => setCopied(false), 1800)

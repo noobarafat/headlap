@@ -169,6 +169,13 @@ export const signature = (rules: Rules) =>
   [rules.owner, [rules.company, rules.phone].filter(Boolean).join(', ')].filter(Boolean).join('\n')
 export const STOP_LINE = 'Rather not hear from me about this? Reply "stop" and I won\'t write again.'
 
+/**
+ * Goes under every message: where the business is, and a way out. US law (CAN-SPAM) asks for both, so the installed
+ * system will not write to customers until it has an address.
+ */
+export const smallPrint = (rules: Pick<Rules, 'company' | 'address'>) =>
+  [rules.address && [rules.company, rules.address].filter(Boolean).join(', '), STOP_LINE].filter(Boolean).join('\n')
+
 /** With fewer messages than templates, the last one sent is always the one that closes the quote. */
 function template(track: Track, step: number, of: number) {
   const set = BODY[track]

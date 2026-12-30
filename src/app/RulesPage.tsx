@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import {
-  STOP_LINE,
   WEEKDAYS,
   addDays,
   ahead,
   dated,
   makeQuote,
   signature,
+  smallPrint,
   steps,
   write,
   type Rules,
@@ -37,8 +37,18 @@ export function RulesPage({ store, state }: { store: Store; state: State }) {
     of = steps(q.track, r),
     i = Math.min(show, of - 1),
     m = write(q, i, r, days[i] || state.today)
-  const Text = ({ k, label, max }: { k: 'company' | 'owner' | 'phone'; label: string; max: number }) => (
-    <label className="field">
+  const Text = ({
+    k,
+    label,
+    max,
+    wide,
+  }: {
+    k: 'company' | 'owner' | 'phone' | 'address'
+    label: string
+    max: number
+    wide?: boolean
+  }) => (
+    <label className={wide ? 'field wide2' : 'field'}>
       {label}
       <input
         defaultValue={r[k]}
@@ -89,7 +99,11 @@ export function RulesPage({ store, state }: { store: Store; state: State }) {
               {Text({ k: 'owner', label: 'Your first name', max: 40 })}
               {Text({ k: 'company', label: 'Company', max: 60 })}
               {Text({ k: 'phone', label: 'Phone', max: 30 })}
+              {Text({ k: 'address', label: 'Postal address', max: 140, wide: true })}
             </div>
+            <p className="hint">
+              The address goes in small print under every message. US law asks for it in email like this.
+            </p>
           </section>
           <section>
             <h2>How it sounds</h2>
@@ -221,7 +235,7 @@ export function RulesPage({ store, state }: { store: Store; state: State }) {
                 <p key={k}>{p}</p>
               ))}
             <p className="sig">{signature(r)}</p>
-            <p className="small">{STOP_LINE}</p>
+            <p className="small">{smallPrint(r)}</p>
           </article>
         </div>
       </div>
@@ -259,7 +273,8 @@ function Choice<T extends string>({
 function Live({ store }: { store: Store }) {
   const { info } = store,
     [to, setTo] = useState(info.testTo),
-    ask = store.state!.rules.ask
+    { ask, owner, address } = store.state!.rules,
+    missing = [!owner && 'your first name', !address && 'your postal address'].filter(Boolean)
   return (
     <>
       <section>
@@ -313,8 +328,12 @@ function Live({ store }: { store: Store }) {
                   : 'With your rules as they are, messages will go out without asking you.'}{' '}
               Whatever happened while testing is cleared.
             </p>
+            {missing.length > 0 && (
+              <p className="first-add">First add {missing.join(' and ')} at the top of this page.</p>
+            )}
             <button
               className="btn go"
+              disabled={missing.length > 0}
               onClick={() =>
                 store.system({ do: 'golive', on: true }, 'Switched on. Messages now go to your customers.')
               }

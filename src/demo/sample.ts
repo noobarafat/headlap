@@ -2,7 +2,14 @@
 import type { Day, Draft, Rules } from '../engine/types.ts'
 import { addDays } from '../engine/dates.ts'
 
-export const SAMPLE_RULES: Partial<Rules> = { company: 'Two Ladders Roofing', owner: 'Dale', phone: '(614) 555-0142' }
+export const SAMPLE_RULES: Partial<Rules> = {
+  company: 'Two Ladders Roofing',
+  owner: 'Dale',
+  phone: '(614) 555-0142',
+  address: '18 Sample Street, Columbus, OH 43000',
+}
+/** Stands in for the address of a company the demo was made for. */
+export const YOUR_ADDRESS = 'your postal address'
 
 /** [follow-ups they had received, days they took, what they wrote] */
 type Answer = [after: number, wait: number, text: string]

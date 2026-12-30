@@ -13,7 +13,7 @@ import {
   type State,
 } from '../engine/index.ts'
 import { Roof } from '../ui/Roof.tsx'
-import { SAMPLE_RULES } from '../demo/sample.ts'
+import { SAMPLE_RULES, YOUR_ADDRESS } from '../demo/sample.ts'
 import { demoToday } from '../ui/today.ts'
 import type { Store } from './store.ts'
 
@@ -77,7 +77,13 @@ export function Add({ store, state, go }: { store: Store; state: State; go: (pag
         { do: 'add', quotes: drafts, source: 'pasted' },
         `${drafts.length} ${drafts.length === 1 ? 'quote' : 'quotes'} added.`,
       )
-    } else store.own(drafts, { owner: owner.trim(), company: company.trim(), phone: mine ? state.rules.phone : '' })
+    } else
+      store.own(drafts, {
+        owner: owner.trim(),
+        company: company.trim(),
+        phone: mine ? state.rules.phone : '',
+        address: mine && state.rules.address !== YOUR_ADDRESS ? state.rules.address : '',
+      })
     go('today')
   }
   const used = new Set(r.columns)

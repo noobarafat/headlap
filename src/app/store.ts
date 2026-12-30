@@ -46,7 +46,7 @@ const call = (body: object) =>
       .api(JSON.stringify(body))
   })
 
-const KEY = 'headlap-demo-1'
+const KEY = 'headlap-demo-2'
 const DEMO: Info = { live: false, test: false, testTo: '', from: '', sheet: '', ai: false, pickUp: true, left: 100 }
 function saved(): State | null {
   try {

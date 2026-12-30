@@ -11,6 +11,7 @@ export const RULES: Rules = {
   company: '',
   owner: '',
   phone: '',
+  address: '',
   gaps: [2, 3, 5, 10],
   wake: [0, 5, 9],
   wakeAfter: 21,
@@ -431,6 +432,10 @@ export function tidyRules(r: Rules): Rules {
     company: String(r.company || '').slice(0, 60),
     owner: String(r.owner || '').slice(0, 40),
     phone: String(r.phone || '').slice(0, 30),
+    address: String(r.address || '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 140),
     gaps: list(r.gaps, 1, RULES.gaps),
     wake: list(r.wake, 0, RULES.wake).slice(0, 3),
     wakeAfter: n(r.wakeAfter, 7, 365, RULES.wakeAfter),
