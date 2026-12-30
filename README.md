@@ -16,7 +16,7 @@ Every slate is a quote. A wider slate is a bigger job, and the longer nobody has
 4. **Reads the answers.** Yes, price, question, not yet, went elsewhere, stop. "Check back after the holidays" becomes one message on January 6.
 5. **Gets out of the way.** Any answer stops the sequence. Someone who says yes reaches the owner within fifteen minutes.
 
-![The dashboard on a morning when three people wrote back](docs/dashboard.webp)
+![The dashboard on a morning with three answers waiting](docs/dashboard.webp)
 
 ## What is real and what is a demo
 
